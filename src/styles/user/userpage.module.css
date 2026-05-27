@@ -1,0 +1,378 @@
+@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@300;400&display=swap");
+
+.dashboard {
+  min-width: 1024px;
+  min-height: 100vh;
+  background-color: #F0F3F6;
+  font-family: "Lexend", sans-serif;
+}
+
+.mainContainer {
+  display: flex;
+  padding-top: 90px; /* Space for TopNavBar */
+}
+
+.mainContent {
+  flex-grow: 1;
+  padding: 24px 24px 24px 104px; /* Right padding to account for sidenav */
+}
+
+.topSection {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 24px;
+}
+
+.requestLeaveButton {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 24px;
+  background-color: #007bff;
+  color: white;
+  border: 1px solid #3354F4;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: "Lexend", sans-serif;
+  font-size: 14px;
+  transition: background-color 0.2s;
+  box-shadow: 0 4px 6px rgba(0, 123, 255, 0.25);
+}
+
+.requestLeaveButton:hover {
+  background-color: #0056b3;
+  box-shadow: 0 6px 8px rgba(0, 123, 255, 0.35);
+}
+
+/* Leave Cards Grid Styles */
+.leaveCardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+  max-width: 1800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.leaveCard {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(72, 89, 102, 0.1);
+}
+
+/* Leave Requests Table Styles */
+.leaveRequestsTable {
+  background-color: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(72, 89, 102, 0.25);}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table th,
+.table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.table th {
+  background-color: #f8f9fa;
+  font-weight: 500;
+  color: #495057;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.deleteButton {
+  padding: 6px 12px;
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: "Lexend", sans-serif;
+  font-size: 12px;
+  transition: background-color 0.2s;
+}
+
+.deleteButton:hover {
+  background-color: #c82333;
+}
+/* ... existing styles ... */
+
+/* Common overlay style */
+.overlay,
+.popupOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(72, 89, 102, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Delete popup specific styles */
+.deletePopup {
+  background: white;
+  border-radius: 12px;
+  min-width: 400px;
+  padding: 32px;
+  position: relative;
+  box-shadow: 0 8px 28px rgba(72, 89, 102, 0.1);
+}
+
+/* Leave request popup specific styles */
+.popup {
+  background: white;
+  border-radius: 12px;
+  min-width: 500px;
+  padding: 32px;
+  position: relative;
+  box-shadow: 0 8px 28px rgba(72, 89, 102, 0.1);
+}
+
+/* Common popup header styles */
+.popup h2,
+.deletePopup h2 {
+  margin: 0 0 24px 0;
+  color: #727272;
+  font-size: 22px;
+  font-weight: 400;
+  text-align: center;
+}
+
+.popupHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.popupHeader h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: #727272;
+  font-family: "Lexend", sans-serif;
+}
+
+.closeButton {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #727272;
+  padding: 4px;
+  font-family: "Lexend", sans-serif;
+  line-height: 1;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+
+.closeButton:hover {
+  background-color: #f5f5f5;
+}
+
+/* Adjust the header margins to account for the close button */
+.deletePopup h2,
+.popup h2 {
+  padding-right: 32px; /* Make space for close button */
+}
+
+.popupContent {
+  display: flex;
+  flex-direction: column;
+  
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  
+}
+
+.formGroup label {
+  font-weight: 500;
+  color: #727272;
+  font-size: 0.9rem;
+  font-family: "Lexend", sans-serif;
+  margin-bottom: 4px;
+}
+
+.formGroup input,
+.formGroup select {
+  width: 100%;
+  height: 38px;
+  padding: 8px 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-family: "Lexend", sans-serif;
+  box-sizing: border-box;
+}
+
+.dateContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.submitButton {
+  background-color: #3354F4;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px;
+  height: 38px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-top: 8px;
+  font-family: "Lexend", sans-serif;
+}
+
+.submitButton:hover:not(.disabled) {
+  background-color: #2842c3;
+}
+
+.submitButton.disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+.formGroup input:focus,
+.formGroup select:focus {
+  outline: none;
+  border-color: #3354F4;
+  box-shadow: 0 0 0 2px rgba(51, 84, 244, 0.1);
+}
+
+.deletePopup h2 {
+    color: #727272;
+    margin-bottom: 20px;
+    font-size: 22px;
+    font-weight: 400;
+    font-family: "Lexend", sans-serif;
+    width: 100%;        /* Added to ensure full width */
+    text-align: center; /* Explicitly center the heading */
+    position: relative; /* Added for better positioning */
+}
+.deleteActions {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-top: 24px;
+}
+
+.actionButton {
+    padding: 8px 32px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: "Lexend", sans-serif;
+    font-size: 14px;
+    border: 1px solid #3354F4;
+    transition: all 0.2s ease;
+}
+
+.noButton {
+    background-color: white;
+    color: #3354F4;
+}
+
+.noButton:hover {
+    background-color: #f5f7ff;
+}
+
+.yesButton {
+    background-color: #3354F4;
+    color: white;
+    border: none;
+}
+
+.yesButton:hover {
+    background-color: #2842c3;
+}
+
+.popup h3:first-of-type {
+    margin-top: 0;
+}
+
+
+/* Add these new styles for the done button */
+.doneButton {
+  position: absolute;
+  right: 32px;
+  bottom: 20px;
+  padding: 8px 28px;
+  background-color: #3354F4;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: "Lexend", sans-serif;
+  transition: all 0.3s ease;
+}
+
+.doneButton.disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.doneButton:not(.disabled):hover {
+  background-color: #2842c3;
+}
+
+/* Rest of your existing CSS remains the same */
+
+.popup h3 {
+  margin-top: 24px;
+  margin-bottom: 8px;
+}
+
+.popup input,
+.popup select {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 24px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.dateSection {
+  margin-bottom: 0;
+}
+
+.dateSection h3 {
+  margin-top: 16px;
+}
+
+.dateSection input {
+  margin-bottom: 16px;
+}

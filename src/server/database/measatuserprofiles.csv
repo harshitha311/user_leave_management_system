@@ -1,0 +1,4 @@
+sapId,name,password,hclMailId,phoneNumber,personalEmailId,dateOfBirth,currentAddress,city,pincode,state,measatLead,teamName,skill,businessArea,roleInMeasat
+19526962,Garvin Habbema,f5adb812-87f4-a25d-3f96-c6b4b0ec7830,password@hcltech.com,6543210987,garvin.personal@gmail.com,1988-12-12,123 street,CityG,789012,StateA,Lead X,Cloudzz,Cloud Computing,Cloud,Senior Manager
+63622830,Hector Konrad,6a376f8c-5f34-402e-4049-11d1c1923dae,password@hcltech.com,5432109876,hector.personal@gmail.com,1979-03-15,1234 street,CityH,890123,StateB,Lead Y,Networking team,Networks,Cybersecurity,Network Leader
+71238052,Violette Corkish,563013c9-ee51-bc47-338a-3932960a925b,password@hcltech.com,4321098765,violette.personal@gmail.com,1993-07-30,12 street,CityI,901234,StateC,Lead Z,Alpha Team,Developement,Engineering,Senior Developer

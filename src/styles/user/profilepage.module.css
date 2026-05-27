@@ -1,0 +1,28 @@
+.pageBackground {
+  background-color: #f8f9fb; /* same as userpage */
+  min-height: 100vh;
+  margin-top: 110px;
+  margin-left: 100px;
+  padding: 40px;
+}
+
+.pageTitle {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  color: #2c3e50;
+  font-family: 'Lexend', sans-serif;
+}
+
+.pageCard {
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 24px;
+  transition: border-color 0.3s ease;
+}
+
+.pageCard:hover {
+  border-color: #6aa5e4; /* light blue on hover */
+}
+
